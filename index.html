@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f6f8f6" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='14' fill='%23ec3846'/%3E%3Cpath d='M9 29L19 12Q20 10 21 12L27 23M18 25L22 30L34 13' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <title>Ладно — сервис домашних услуг</title>
+    <style>
+      #startup{max-width:520px;margin:12vh auto 0;padding:24px;color:#1d2332;font:16px/1.5 system-ui,sans-serif}
+      #startup strong{display:flex;align-items:center;gap:10px;font-size:28px;letter-spacing:-1px}
+      #startup p{color:#555f72;margin:20px 0}
+      #startup a{display:inline-block;padding:12px 20px;font-weight:650;color:white;background:#d92739;border-radius:14px;text-decoration:none}
+      #startup [hidden]{display:none}
+    </style>
+    <script>
+      (function () {
+        var failed = false;
+        function retry() {
+          failed = true;
+          var view = document.getElementById("startup");
+          if (!view) return;
+          document.getElementById("step").textContent = navigator.onLine === false
+            ? "Нет подключения к интернету. Проверьте сеть и повторите попытку."
+            : "Загрузка затянулась. Проверьте подключение и попробуйте ещё раз.";
+          document.getElementById("reload").hidden = false;
+        }
+        window.addEventListener("error", function (event) {
+          if (event.target === window || event.target.tagName === "SCRIPT" || event.target.rel === "stylesheet") retry();
+        }, true);
+        document.addEventListener("DOMContentLoaded", function () { if (failed) retry(); });
+        setTimeout(retry, 9000);
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-qNI4Ua1O.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CrRGbLQt.css">
+  </head>
+  <body style="margin: 0">
+    <div id="root">
+      <section id="startup" role="status">
+        <strong>
+          <svg width="38" viewBox="0 0 42 42" aria-hidden="true">
+            <rect width="42" height="42" rx="14" fill="#ec3846" />
+            <path d="M9 29L19 12Q20 10 21 12L27 23M18 25L22 30L34 13" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" />
+          </svg>
+          Ладно
+        </strong>
+        <p id="step">Открываем сервис…</p>
+        <a id="reload" href="./" hidden>Повторить загрузку</a>
+        <noscript>Для входа в сервис включите JavaScript в браузере.</noscript>
+      </section>
+    </div>
+  </body>
+</html>
